@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, Link } from "react-router-dom";
+import { HashRouter, Route, Routes, Link } from "react-router-dom";
 import React from "react";
 import HolidyFinder from "./holidyFinder.jsx";  
 import ArtInstitude from "./artInstitude.jsx";
@@ -8,9 +8,8 @@ import RandomDogs from "./randomDogs.jsx";
 import RandomEmoji from "./randomEmoji.jsx";
 import MealFinder from "./mealFinder.jsx";
 import GOT from "./GOT.jsx";
-import WeatherAPI from "./weatherAPI.jsx";
-// Main entry point for the API demo application
 
+// Main entry point for the API demo application
 
 export function API_Demo() {
   const buttons = [
@@ -22,12 +21,12 @@ export function API_Demo() {
     { to: "/emoji", label: "Emoji Explorer" },
     { to: "/meals", label: "Meal Finder" },
     { to: "/got", label: "GOT Characters" },
-    { to:  "/weather", label: "Weather API" }, 
-    { to :"/nasa" , label: "NASA EPIC"}
+    { to: "/art", label: "Art Institute" },
+    { to: "/nasa", label: "NASA EPIC" },
   ];
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-gray-50 p-6 flex flex-col items-center gap-6">
         <header className="w-full max-w-6xl">
           <h1 className="text-2xl md:text-3xl font-bold text-center">API Demo Dashboard</h1>
@@ -60,8 +59,8 @@ export function API_Demo() {
               <Route path="/emoji" element={<RandomEmoji />} />
               <Route path="/meals" element={<MealFinder />} />
               <Route path="/got" element={<GOT />} />
-              <Route path="/weather" element={<WeatherAPI />} />
-              <Route path="/nasa" element={<NasaEpic/>}/>
+              <Route path="/art" element={<ArtInstitude />} />
+              <Route path="/nasa" element={<NasaEpic />} />
               <Route
                 path="/"
                 element={
@@ -72,8 +71,8 @@ export function API_Demo() {
               />
             </Routes>
           </div>
-        </main>
+        </main> 
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
